@@ -1,0 +1,51 @@
+{
+  "cohort": "common60",
+  "target": "argmax(mean(row-wise normalized DriveSafe ratios over last 30 samples))",
+  "n": 2786,
+  "classes": {
+    "0": 2049,
+    "2": 472,
+    "1": 265
+  },
+  "driver_counts": {
+    "4": 513,
+    "3": 482,
+    "5": 476,
+    "2": 474,
+    "1": 427,
+    "6": 414
+  },
+  "seed": 42,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0"
+  },
+  "input_sha256": {
+    "data/raw/D6_merged.csv": "2cabfc676cf178028c89386febf5e5d4b7eec71d372e09133fbe3774c59b8cee",
+    "data/raw/D3_merged.csv": "9e0d7ea30ce6317d214e0a9c2f0a212d095073cca80b5e1347f714bf57c55335",
+    "data/raw/D2_merged.csv": "ed336bd26e287d31336922a5fe79d67c541d3ae58e3b937de980e73dcf89762a",
+    "data/raw/D1_merged.csv": "8f76934ba4874e125ad2f2c2803261fd63ac3283a26b5ae92da6811f7de76f9a",
+    "data/raw/D5_merged.csv": "b883d9d9a11b364e3524736ccd01eb63f127b0faa789b1a378c0a40cdf4b5936",
+    "data/raw/D4_merged.csv": "4db501d370ba874f942eef72358f64eb34600a050cf2699b5f43d1cd8af88c9e",
+    "src/phase65a.py": "861cfb26e8cdc8199b8e94bba61d4896060e3d07be700566d4528b653697ad7e",
+    "src/phase4.py": "2fa642ffde87609e8fd7cfd8f518813bd718596e3bd5d8f765c7fbaea65ca2f4",
+    "src/train_final.py": "ec93cf8013896fb9f20b392bb9b531212363a43c2f14c40754773772b179065f",
+    "src/eda.py": "de65ed697b30008e8e26eac3c0d9fe596cfaf83298896383ced319385b3ccf52",
+    "src/phase6b.py": "189fd6ab94eab2b9f3d52dba8d149e418de72b9cb1ecff5c0093626cb2cb1d22",
+    "src/test.py": "eb866edb916e736d49fb4de00734f22f8d4dfc4a0ba94c5c32817f33da9584c7",
+    "src/demo.py": "1de2ee0832ccfa18795e329fabb248420e0413a6dd9025fd2ce74eda6fc09e47",
+    "src/explain.py": "e7a55c9ff092b0f731b2fac9baabc61bddf60935758b64398f7598b6f5d803e4",
+    "src/phase5a.py": "d56d0b39bcc642f52607bcf2b93ffbe578dd41143b0344a1a632df6cf00c7ac1",
+    "src/phase6a.py": "2609979874d258d718f95d8384e5dd126864f1048fee28baf79b5c53a0adb658",
+    "src/phase2.py": "89a5fa105d544b0e720c54b712685a86729cd2c9091425382f1838da16299c8d",
+    "src/phase5b.py": "6d960712a81637b45bda900f96cae5d8e5f75b8c3e3db4a6bf8a7203973278e5",
+    "src/features.py": "b649098881f9248414387b84df0e55e554490a8ca40622c79d27e1160b031c02",
+    "src/phase6c.py": "b79ec245fc4ebf54d0961efd140e6c6857ce117e521851a872c83a9a88cf014e",
+    "src/common.py": "cd731870e6e1cf1ea51d54ade363c228e6c0b01164dba09f5a266df997df3874",
+    "src/phase3.py": "7f6dfd0f53465a250caed2557eaca1c96605adba8244b96caebb48c725ac87fc"
+  },
+  "note": "30/60 nominal samples, no timestamp resampling; outer driver untouched during inner preprocessing, fitting, calibration and offset selection. All scores against weak labels."
+}

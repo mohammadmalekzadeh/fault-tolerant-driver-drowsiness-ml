@@ -1,0 +1,35 @@
+# Byte-compiled / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.ruff_cache/
+
+# Temporary verification / LaTeX build artifacts
+.ci_verify/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fdb_latexmk
+paper/*.fls
+
+# Large logs & binary arrays (use Git LFS or GitHub Releases if tracking)
+*.log
+*.npz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

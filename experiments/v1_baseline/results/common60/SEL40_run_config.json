@@ -1,0 +1,10 @@
+{
+  "model": "SEL40",
+  "seed": 42,
+  "epochs": null,
+  "stat_features": 40,
+  "temporal_channels": 0,
+  "software": {
+    "sklearn": "1.8.0"
+  }
+}

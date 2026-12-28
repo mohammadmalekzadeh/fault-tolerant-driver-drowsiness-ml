@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fault-tolerant-driver-drowsiness-ml"
+version = "0.1.0"
+description = "Leakage-corrected evaluation and reproducibility artifacts for non-visual driver drowsiness detection using vehicle dynamics signals (DMS-02 / UAH-DriveSet)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    "numpy==2.3.5",
+    "pandas==2.2.3",
+    "scipy==1.17.0",
+    "scikit-learn==1.8.0",
+    "joblib==1.5.3",
+]
+
+[project.optional-dependencies]
+training = [
+    "torch==2.5.1",
+    "catboost==1.2.10",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

@@ -1,0 +1,10 @@
+{
+  "model": "INV",
+  "seed": 42,
+  "epochs": null,
+  "stat_features": 68,
+  "temporal_channels": 0,
+  "software": {
+    "sklearn": "1.8.0"
+  }
+}

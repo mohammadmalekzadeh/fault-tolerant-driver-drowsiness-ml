@@ -1,0 +1,11 @@
+{
+  "model": "CATBOOST",
+  "seed": 42,
+  "epochs": null,
+  "stat_features": 83,
+  "temporal_channels": 0,
+  "software": {
+    "sklearn": "1.8.0",
+    "catboost": "1.2.10"
+  }
+}

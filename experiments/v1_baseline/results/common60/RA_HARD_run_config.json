@@ -1,0 +1,11 @@
+{
+  "model": "RA_HARD",
+  "seed": 42,
+  "epochs": 12,
+  "stat_features": 68,
+  "temporal_channels": 10,
+  "software": {
+    "sklearn": "1.8.0",
+    "torch": "2.5.1+cpu"
+  }
+}

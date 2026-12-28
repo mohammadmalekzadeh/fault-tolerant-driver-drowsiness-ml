@@ -1,0 +1,4 @@
+model,metric,mean_driver_delta,positive_drivers,p_exploratory
+INV,macro_f1,-0.04742034803667292,1,0.0625
+INV,drowsy_recall,-0.09431839155676368,2,0.5625
+INV,drowsy_ap,-0.03957338295044004,3,0.4375

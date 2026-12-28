@@ -1,0 +1,91 @@
+name: Verify Reproducibility & Artifacts
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0 joblib==1.5.3
+
+      - name: Verify evidence & results layout
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import json
+          import pandas as pd
+
+          evidence_dir = Path("artifacts/evidence")
+          results_dir = Path("artifacts/results")
+          manifest = Path("artifacts/evidence/manifests/integrity.json")
+
+          assert manifest.exists(), "Missing integrity.json"
+          data = json.loads(manifest.read_text(encoding="utf-8"))
+          assert data.get("original_members_unchanged") == 34
+
+          required_results = [
+              "main_metrics.csv",
+              "confusion_matrices.csv",
+              "paired_cluster_bootstrap.csv",
+              "per_driver_metrics.csv",
+              "verification.log",
+          ]
+          for name in required_results:
+              assert (results_dir / name).exists(), f"Missing {name}"
+
+          main_df = pd.read_csv(results_dir / "main_metrics.csv")
+          assert (main_df["n"] == 2786).all(), "Expected n=2786 across evaluated rows"
+
+          for model in ["FULL", "INV", "RA_HARD", "rel_group"]:
+              oof_path = evidence_dir / "oof" / f"{model}_oof.csv"
+              if oof_path.exists():
+                  oof = pd.read_csv(oof_path)
+                  assert len(oof) == 2786, f"Unexpected row count in {model}_oof.csv"
+                  probs = oof[["cal_normal", "cal_drowsy", "cal_aggressive"]]
+                  assert probs.notna().all().all(), f"NaN in {model}_oof.csv"
+          print("Artifact checks passed.")
+          EOF
+
+      - name: Run consolidation check if OOF files are present
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: |
+          if [ -f "artifacts/evidence/oof/FULL_oof.csv" ]; then
+            python - <<'EOF'
+            import shutil
+            from pathlib import Path
+            import runpy
+
+            tmp = Path(".ci_verify")
+            if tmp.exists():
+                shutil.rmtree(tmp)
+            (tmp / "code").mkdir(parents=True)
+            (tmp / "evidence").mkdir(parents=True)
+            shutil.copy2("src/dms02/consolidate.py", tmp / "code" / "consolidate.py")
+            for p in Path("artifacts/evidence").rglob("*.csv"):
+                if p.parent.name != "manifests":
+                    shutil.copy2(p, tmp / "evidence" / p.name)
+            runpy.run_path(str(tmp / "code" / "consolidate.py"), run_name="__main__")
+            shutil.rmtree(tmp)
+            EOF
+          else
+            echo "OOF CSVs not present in checkout (e.g. Git LFS/Release artifact); skipping recompute."
+          fi
